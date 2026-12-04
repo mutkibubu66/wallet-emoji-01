@@ -33,6 +33,8 @@ def validate_emoji(text: str) -> None:
     Exits non-zero with a clear error if the check fails, so a bad
     entry never reaches the output file.
     """
+    # Length gate first: a multi-emoji string is over the limit, so the
+    # size error is the honest one; the exactly-one check follows.
     if len(text) > MAX_CHARS:
         print(
             f"error: entry must be at most {MAX_CHARS} characters, "

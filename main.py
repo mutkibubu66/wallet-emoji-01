@@ -33,6 +33,13 @@ def validate_emoji(text: str) -> None:
     Exits non-zero with a clear error if the check fails, so a bad
     entry never reaches the output file.
     """
+    if len(text) > MAX_CHARS:
+        print(
+            f"error: entry must be at most {MAX_CHARS} characters, "
+            f"got {len(text)}",
+            file=sys.stderr,
+        )
+        sys.exit(1)
     if len(text) != 1:
         print(
             f"error: entry must be exactly one emoji, got {len(text)} characters",
@@ -41,13 +48,6 @@ def validate_emoji(text: str) -> None:
         sys.exit(1)
     if not text.strip():
         print("error: entry must not be only whitespace", file=sys.stderr)
-        sys.exit(1)
-    if len(text) > MAX_CHARS:
-        print(
-            f"error: entry must be at most {MAX_CHARS} characters, "
-            f"got {len(text)}",
-            file=sys.stderr,
-        )
         sys.exit(1)
 
 
